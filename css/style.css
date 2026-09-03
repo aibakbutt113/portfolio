@@ -1,0 +1,86 @@
+/* Base overrides & small pieces Tailwind utilities can't express cleanly */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: 'Syne', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Organic "blob" mask used for the hero / about portraits, echoing the
+   reference screenshot's rounded-squircle photo frame. */
+.blob-frame {
+  border-radius: 42% 58% 63% 37% / 45% 41% 59% 55%;
+}
+
+/* Decorative signature-style squiggle behind the hero portrait */
+.signature-stroke {
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  animation: draw-signature 2.4s ease-out 0.5s forwards;
+}
+
+@keyframes draw-signature {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Hero portrait frame: rounded blob with one crisp, cut-in corner */
+.hero-blob {
+  border-radius: 46% 46% 10% 46% / 50% 50% 12% 50%;
+}
+
+/* Slow continuous spin for the circular "contact me" badge */
+.spin-slow {
+  animation: spin-slow 16s linear infinite;
+}
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin-slow {
+    animation: none;
+  }
+}
+
+/* Auto-scrolling companies strip, with a fade at each edge */
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+.marquee-track {
+  animation: marquee-scroll 22s linear infinite;
+}
+.marquee-mask:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* AOS tuning: slightly gentler curve + respect reduced-motion */
+[data-aos] {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-aos] {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
